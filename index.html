@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lumina | Cinematic Web Experiences</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              display: ['Space Grotesk', 'sans-serif'],
+            },
+            colors: {
+              navy: {
+                950: '#020408',
+                900: '#070B14',
+                800: '#0B1221',
+              },
+              neon: {
+                blue: '#4EC8FF',
+                ice: '#A5F3FC',
+              }
+            },
+            transitionTimingFunction: {
+              'cinematic': 'cubic-bezier(0.22, 1, 0.36, 1)',
+              'morph': 'cubic-bezier(0.4, 0, 0.2, 1)',
+            },
+            animation: {
+              'float': 'float 8s ease-in-out infinite',
+              'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'breathe': 'breathe 8s ease-in-out infinite',
+              'morph-reveal': 'morph-reveal 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-20px)' },
+              },
+              breathe: {
+                '0%, 100%': { transform: 'scale(1)', opacity: '0.5' },
+                '50%': { transform: 'scale(1.05)', opacity: '0.8' },
+              },
+              'morph-reveal': {
+                '0%': { opacity: '0', transform: 'translateY(100px) scaleY(1.5) skewX(-15deg)', filter: 'blur(12px)' },
+                '100%': { opacity: '1', transform: 'translateY(0) scaleY(1) skewX(0)', filter: 'blur(0)' }
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #020408;
+        color: #F5F7FA;
+        overflow-x: hidden;
+      }
+      /* Hide scrollbar for immersive feel but keep functionality */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #020408;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #151E32;
+        border-radius: 3px;
+      }
+      .blend-screen {
+        mix-blend-mode: screen;
+      }
+      .blend-overlay {
+        mix-blend-mode: overlay;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.2.0",
+    "react/": "https://esm.sh/react@18.2.0/",
+    "react-dom": "https://esm.sh/react-dom@18.2.0",
+    "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+    "three": "https://esm.sh/three@0.160.0",
+    "lucide-react": "https://esm.sh/lucide-react@0.303.0",
+    "lenis": "https://unpkg.com/lenis@1.0.45/dist/lenis.mjs",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
